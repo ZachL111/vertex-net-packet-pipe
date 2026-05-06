@@ -1,0 +1,73 @@
+{
+  "repo": "vertex-net-packet-pipe",
+  "language": "TypeScript",
+  "category": "Networking",
+  "goal": "Design a TypeScript verification harness for packet systems, covering protocol validation, framed sample traffic, and failure-oriented tests.",
+  "review_model": {
+    "terms": [
+      "packet span",
+      "retry pressure",
+      "route drift",
+      "socket risk"
+    ],
+    "lanes": [
+      "ship",
+      "watch",
+      "hold"
+    ],
+    "score": "signal * 2 + slack + confidence - drag * 3",
+    "purpose": "surface the domain-specific cases that need the most careful review"
+  },
+  "cases": [
+    {
+      "name": "baseline",
+      "focus": "packet span",
+      "signal": 63,
+      "slack": 33,
+      "drag": 18,
+      "confidence": 74,
+      "score": 179,
+      "lane": "ship"
+    },
+    {
+      "name": "stress",
+      "focus": "retry pressure",
+      "signal": 61,
+      "slack": 44,
+      "drag": 17,
+      "confidence": 77,
+      "score": 192,
+      "lane": "ship"
+    },
+    {
+      "name": "edge",
+      "focus": "route drift",
+      "signal": 53,
+      "slack": 47,
+      "drag": 28,
+      "confidence": 90,
+      "score": 159,
+      "lane": "ship"
+    },
+    {
+      "name": "recovery",
+      "focus": "socket risk",
+      "signal": 49,
+      "slack": 28,
+      "drag": 31,
+      "confidence": 81,
+      "score": 114,
+      "lane": "watch"
+    },
+    {
+      "name": "stale",
+      "focus": "packet span",
+      "signal": 72,
+      "slack": 27,
+      "drag": 29,
+      "confidence": 91,
+      "score": 175,
+      "lane": "ship"
+    }
+  ]
+}
